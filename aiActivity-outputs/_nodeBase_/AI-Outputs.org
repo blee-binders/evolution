@@ -1561,6 +1561,37 @@ After the pull:
 - Capabilities changed, to re-materialize: vscodeClaude (now enabled); astroStarter, csPlayerUi,
   platform, the PALS example and gatsbyBxSidebar (their own sbom).
 
+* Pull On Other Hosts <2026-11-29 Sun>
+
+** TODO Pull on other hosts --- 2026-11-29, session at /bisos/git/auth/bxRepos/bisos-pip/b
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-11-29
+:END:
+
+The second box CBMs run (bisos/raw rebuild AI-WorkPlan.org =<<3.8>>=): its failures sorted into this
+box's broken dpkg (fixed on the box) and CBM problems; =dnsCap_update= fills the =/etc/hosts= dblocks
+with bisos.pyDblock instead of =py-dblock.cs= on PATH (3.8.1); the vscodeClaude leaf has a
+=cbmBootstrap-sbom.pcs= and names its CBS by basename (3.8.3). The entries above come first on a host
+that has not pulled them.
+
+The pulls:
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/dnsCap pull]] --- 005a31d  (dnsCap_update with bisos.pyDblock)
+- [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- c60fcc3  (vscodeClaude's cbmBootstrap)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/raw pull]] --- 915c64d  (rebuild AI-WorkPlan 3.8)
+- [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- (this commit, last: it holds this entry)
+- All of them:
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/dnsCap bxObjects/bro_rawBisos bisos/raw blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/dnsCap now imports bisos.pyDblock (a new requirement once released): the venv that runs
+  dnsCap needs it; check with =python -c "import bisos.pyDblock"=, else
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install bisos.pyDblock]]
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/dnsCap/py3]] (0.16 on PyPI) --- dnsCap_update with bisos.pyDblock, 005a31d. A box gets the fix only with this release.
+- Capabilities changed, to re-materialize: vscodeClaude (its bootstrap installs bisos.vscodeClaude);
+  every site whose =.internal= name did not resolve (gatsbyBxSidebar, csPlayerUi, platform, the PALS
+  example, airflow), after the dnsCap release.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
