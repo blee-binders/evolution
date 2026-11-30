@@ -1597,6 +1597,48 @@ After the pull:
   every site whose =.internal= name did not resolve (gatsbyBxSidebar, csPlayerUi, platform, the PALS
   example, airflow), with dnsCap 0.17; astroStarter, after the webCap release.
 
+* Pull On Other Hosts <2026-11-30 Mon>
+
+** TODO Pull on other hosts --- 2026-11-30, session at /bisos/git/auth/bxRepos/bisos-pip/b
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-11-30
+:END:
+
+The EmacsConf26 talk (bxlcnt, its AI-WorkPlan.org =<<4.1>>= to =<<4.3>>=): a narrated Reveal deck under
+the title "Team-Oriented AI-Activity: Beyond the Chatbot", with a prior-art slide and an AI-disclosure
+slide; its audio now made by the build (bisos.lcnt's =audioProc.spcs= replaces =mmUniteAudio.sh=,
+bisos-pip/lcnt =<<4.16>>=); the topology figures of bisos.aiActivity with their typos fixed; the
+prior-art survey updated; LCNT and LibreOffice Draw skill lessons; the Reveal templates loading
+reveal.js 6's plugin paths.
+
+The pulls:
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- 2a404bf  (audioProc.spcs: deck frames, rec- mp3s, audioBuild)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/lcnt pull]] --- d97cc02  (audio in beamerDerivedFullBuild; releases carry the audio)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/defaults pull]] --- d6dabfe  (Reveal templates: reveal.js 6; mmUniteAudio.sh obsolete)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/aiActivity pull]] --- e2c7340  (topology figures; PriorAndSimilarArt updated)
+- [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 352fb7f  (lcnt-*, libreoffice-draw, bs-blee-emacs-server skills)
+- [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- aef5e4a  (EmacsConf26 4.1 to 4.3)
+- [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- (this commit, last: it holds this entry)
+- All of them:
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt bisos/lcnt bisos/defaults bisos-pip/aiActivity bxObjects/aiTemplates-DE bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/lcnt: 0.17 is on PyPI, for hosts that run the PyPI copy:
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.lcnt]] --- 0.17
+- bisos-pip/lcnt: not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/lcnt/py3]] (0.17 on PyPI) --- the
+  audio tool (audioBuild, narrationsExtract, recImport, audioClean, audioOrphans; deck frames;
+  rec-<label>.mp3), 2a404bf. bisos/lcnt's =beamerDerivedFullBuild= calls =audioBuild=: a host on the
+  PyPI copy gets "audioBuild: fail" for a document with =audio/audioProc.spcs= until this release.
+- bisos/defaults: the Reveal templates now load reveal.js 6's =dist/plugin/= paths. A host whose
+  =/usr/local/lib/node_modules/reveal.js= is older than 6 gets Reveal decks without zoom, notes,
+  search, markdown or highlighting until =revealJs-sbom.pcs= (bisos.lcnt) brings reveal.js 6.
+- bxlcnt (EmacsConf26): the frame images and the tts are not in git (the recordings and the
+  =audio/<label>.mp3= links are). To view the deck, in
+  =lcnt/lgpc/rawBisos/permanent/examples/aiActivity_EmacsConf26/=: =lcntProc.sh -i
+  beamerDerivedFullBuild= (from Blee, or with =G_emacsServerPid= exported; Piper from
+  =piperTts-sbom.pcs=); it makes the audio too.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
