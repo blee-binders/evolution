@@ -465,3 +465,138 @@ driver (blee/vscode-claude 7.5) opens this entry with its =pull-list= link.
 - [[bashRun:git -C /bxRepos/blee-binders/evolution pull]] --- (this commit, last: it holds this entry)
 - All of them:
   [[bashRun:cd /bxRepos && for d in bxObjects/aiTemplates-workFlow bxObjects/aiTemplates-DE bxGenesis/base bisos-pip/base blee/base blee bisos/bsip4 bisos-pip/common bisos-pip/gitist blee/vscode-claude bisos-pip/b bisos-pip/aiActivity blee-binders/evolution; do git -C $d pull; done]]
+
+* Pull On Other Hosts <2026-11-28 Sat>
+:PROPERTIES:
+:ARCHIVE_TIME: 2026-12-01 Tue 11:06
+:ARCHIVE_FILE: //bisos/panels/bisos-core/aiActivity-outputs/_nodeBase_/fullUsagePanel-en.org
+:ARCHIVE_CATEGORY: fullUsagePanel-en
+:END:
+
+** DONE Pull on other hosts --- 2026-11-28, session at /bisos/git/auth/bxRepos/bisos-pip/b
+CLOSED: [2026-12-01 Tue 11:06]
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-11-28
+:END:
+
+The rebuild's box and guest model (bisos/raw rebuild AI-WorkPlan.org Stage 3, 3.1--3.5: =procBox=
+over ssh, the shared verify collection, =rawBuildKvm.cs= renamed =rawBuildGuest.cs=, one
+=sysCbmFullyMaterialize.sh= for every platform), the box-run fixes (bxGenesis/start =<<3.7>>=: an
+unreadable install home, a stale =raw-bisos.sh=), and the container verify step's "no report" fix. The
+2026-11-26 (evening) entry comes first on a host that has not pulled it; its WARNING is resolved:
+bisos.capability 0.29 is on PyPI.
+
+The pulls:
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/raw pull]] --- 1ce83ea  (procBox, rawBuildVerify.py, rawBuildSsh.py, rawBuildGuest.cs, bin/sysCbmFullyMaterialize.sh; first)
+- [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_dockerfiles pull]] --- 1680667  (sysCbmFullyMaterialize.sh: a wrapper of bisos/raw's)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/bsip4 pull]] --- f0bc275  (env -C /bisos for pipx, wget -O raw-bisos.sh, debInstAcct everywhere)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/provision pull]] --- b973805  (deBisosIfy: no prompt, groups and sudoers, Debian 13)
+- [[bashRun:git -C /bisos/git/bxRepos/bxGenesis/start pull]] --- 9d10f8a  (raw-bisos.sh starts the provisioning from /; 3.7)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/dockerProc pull]] --- a409542  (README: the rename)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/fileObj pull]] --- d19d8e6  (README: the rename)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/capability pull]] --- efee94a  (0.29; AI-WorkPlan: the rename)
+- [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- (this commit, last: it holds this entry)
+- All of them:
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos/raw bxObjects/bro_dockerfiles bisos/bsip4 bisos-pip/provision bxGenesis/start bisos-pip/dockerProc bisos-pip/fileObj bisos-pip/capability blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.capability]] --- 0.29 (the verify framework)
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/provision/py3]] (0.27 on PyPI) --- deBisosIfy over ssh, Debian 13, b973805. A box gets bisos.provision from PyPI: =rawBuildBox.cs= =deBisosIfy= needs this release.
+- No =pkgReInstall=: no =py3/bin/= script was added, removed or renamed, and no =requires= changed.
+- bisos/raw: =rawBuildKvm.cs= is now =rawBuildGuest.cs= (=buildGuest_rawBisos=), with no old name kept.
+- bxObjects/bro_dockerfiles: no image rebuild needed; images built before keep the full script. A
+  rebuilt image's wrapper runs =/bisos/core/raw/bin/sysCbmFullyMaterialize.sh=, from bisos/raw =1ce83ea=.
+
+* Pull On Other Hosts <2026-11-28 Sat>
+:PROPERTIES:
+:ARCHIVE_TIME: 2026-12-01 Tue 11:07
+:ARCHIVE_FILE: //bisos/panels/bisos-core/aiActivity-outputs/_nodeBase_/fullUsagePanel-en.org
+:ARCHIVE_CATEGORY: fullUsagePanel-en
+:END:
+
+** DONE Pull on other hosts --- 2026-11-28 (second), session at /bisos/git/auth/bxRepos/bisos-pip/b
+CLOSED: [2026-12-01 Tue 11:07]
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-11-28
+:END:
+
+The first box CBMs run (bisos/raw rebuild AI-WorkPlan.org =<<3.7>>=): nvm for bystar, not the
+install account; bisos.sbom runs a sbom's sub-sboms first; fullyMaterialize walks induct (Emacs and
+Blee, then lcnt) before hereWeb and pals; the Astro sites bring their own Node and HeVeA through
+bisos.webCap's new =astroSite-sbom.pcs=; vscodeClaude enabled. The entry above comes first on a host
+that has not pulled it.
+
+WARNING: astro-starter-bystar, csPlayer-webUi and bro_rawBisos (platform.internal) name
+=astroSite-sbom.pcs= as their CBS's sbom. Until it is on the host (webCap's =pkgReInstall= below, or
+the webCap release, 0.19 on PyPI), those sites' sbom step fails. Pull webCap first.
+
+The pulls:
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/webCap pull]] --- 13d7d6b  (astroSite-sbom.pcs; first)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/sbom pull]] --- 95640fa  (sbom_fullUpdate: the sbomsList first)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/capability pull]] --- 39246f0  (the walk: induct, hereWeb, pals)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/bsip4 pull]] --- 4eef29d  (nvm-sbom.pcs as bystar)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/pals pull]] --- edd499d  (pals-cbs.spcs: sbom astroSite-sbom.pcs)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-web/astro-starter-bystar pull]] --- 73e9eb7  (sbom astroSite-sbom.pcs)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-web/csPlayer-webUi pull]] --- 41654c2  (sbom astroSite-sbom.pcs)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-web/gatsby-starter-bystar-nestedSidebar pull]] --- ce9d41f  (sbom reactPlus-sbom.pcs)
+- [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- a156dc2  (induct order, vscodeClaude enabled, platform's sbom)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/raw pull]] --- a4f725a  (rebuild AI-WorkPlan 3.7)
+- [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- (this commit, last: it holds this entry)
+- All of them:
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/webCap bisos-pip/sbom bisos-pip/capability bisos/bsip4 bisos-pip/pals bisos-web/astro-starter-bystar bisos-web/csPlayer-webUi bisos-web/gatsby-starter-bystar-nestedSidebar bxObjects/bro_rawBisos bisos/raw blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/webCap: a new =py3/bin/astroSite-sbom.pcs=:
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/webCap/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/webCap/py3]] (0.19 on PyPI) --- astroSite-sbom.pcs, 13d7d6b. Release it first: the sites above need it on a box.
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/sbom/py3]] (0.20 on PyPI) --- sub-sboms first, 95640fa
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]] (0.29 on PyPI) --- the walk order, 39246f0
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/pals/py3]] (0.20 on PyPI) --- pals-cbs.spcs's sbom, edd499d; after webCap's release
+- bisos.provision 0.28 is now on PyPI (the entry above said not released): a box's =deBisosIfy=
+  fetches it with pipx; nothing to do on a host already provisioned.
+- Capabilities changed, to re-materialize: vscodeClaude (now enabled); astroStarter, csPlayerUi,
+  platform, the PALS example and gatsbyBxSidebar (their own sbom).
+
+* Pull On Other Hosts <2026-11-29 Sun>
+:PROPERTIES:
+:ARCHIVE_TIME: 2026-12-01 Tue 11:08
+:ARCHIVE_FILE: //bisos/panels/bisos-core/aiActivity-outputs/_nodeBase_/fullUsagePanel-en.org
+:ARCHIVE_CATEGORY: fullUsagePanel-en
+:END:
+
+** DONE Pull on other hosts --- 2026-11-29, session at /bisos/git/auth/bxRepos/bisos-pip/b
+CLOSED: [2026-12-01 Tue 11:08]
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-11-29
+:END:
+
+The second box CBMs run (bisos/raw rebuild AI-WorkPlan.org =<<3.8>>=): its failures sorted into this
+box's broken dpkg (fixed on the box) and CBM problems; =dnsCap_update= fills the =/etc/hosts= dblocks
+with bisos.pyDblock instead of =py-dblock.cs= on PATH (3.8.1); the vscodeClaude leaf has a
+=cbmBootstrap-sbom.pcs= and names its CBS by basename (3.8.3); bisos.webCap's content tree copies
+without chmod, for site repos cloned by another account (3.8.4, astroStarter.internal on the box).
+The entries above come first on a host that has not pulled them. Updated later the same day: webCap,
+raw (3.8.4) and dnsCap 0.17.
+
+The pulls:
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/dnsCap pull]] --- fad1e54  (dnsCap_update with bisos.pyDblock; 0.17)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/webCap pull]] --- 2b268eb  (contentTree: copyfile, not copy)
+- [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- c60fcc3  (vscodeClaude's cbmBootstrap)
+- [[bashRun:git -C /bisos/git/bxRepos/bisos/raw pull]] --- 87ed46b  (rebuild AI-WorkPlan 3.8, 3.8.4 Results)
+- [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- (this commit, last: it holds this entry)
+- All of them:
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/dnsCap bisos-pip/webCap bxObjects/bro_rawBisos bisos/raw blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/dnsCap now imports bisos.pyDblock (a new requirement once released): the venv that runs
+  dnsCap needs it; check with =python -c "import bisos.pyDblock"=, else
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install bisos.pyDblock]]
+- bisos.dnsCap 0.17 is on PyPI (requires bisos.pyDblock), for hosts that run the PyPI copy:
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.dnsCap]] --- 0.17
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/webCap/py3]] (0.20 on PyPI) --- contentTree copyfile, 2b268eb. A box gets the fix only with this release.
+- Capabilities changed, to re-materialize: vscodeClaude (its bootstrap installs bisos.vscodeClaude);
+  every site whose =.internal= name did not resolve (gatsbyBxSidebar, csPlayerUi, platform, the PALS
+  example, airflow), with dnsCap 0.17; astroStarter, after the webCap release.
