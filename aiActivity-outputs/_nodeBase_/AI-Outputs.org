@@ -1202,8 +1202,9 @@ After the pull:
 - bisos/defaults: the Reveal templates now load reveal.js 6's =dist/plugin/= paths. A host whose
   =/usr/local/lib/node_modules/reveal.js= is older than 6 gets Reveal decks without zoom, notes,
   search, markdown or highlighting until =revealJs-sbom.pcs= (bisos.lcnt) brings reveal.js 6.
-- bxlcnt (EmacsConf26): the frame images and the tts are not in git (the recordings and the
-  =audio/<label>.mp3= links are). To view the deck, in
+- bxlcnt (EmacsConf26): the frame images and the tts are not in git. Correction (2026-12-02): nor are
+  the =audio/<label>.mp3= links (never committed), and there are no recordings yet: the build makes
+  what plays. To view the deck, in
   =lcnt/lgpc/rawBisos/permanent/examples/aiActivity_EmacsConf26/=: =lcntProc.sh -i
   beamerDerivedFullBuild= (from Blee, or with =G_emacsServerPid= exported; Piper from
   =piperTts-sbom.pcs=); it makes the audio too.
