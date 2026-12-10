@@ -1243,6 +1243,41 @@ After the pull:
   line of the =lcnt-multimedia= skill ("A video for a frame"). The audio links are not in git either:
   =lcntProc.sh -i beamerDerivedFullBuild= makes them.
 
+* Pull On Other Hosts <2026-12-09 Wed>
+
+** TODO Pull on other hosts --- 2026-12-09, session at /bisos/git/auth/bxRepos/bxlcnt/bro_lcntBases-rawBisos/lcnt/lgpc/rawBisos/permanent/examples/aiActivity_EmacsConf26
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-09
+:END:
+
+Captions of the EmacsConf26 final video (bxlcnt, its AI-WorkPlan.org =<<4.4>>=): Whisper replaces aeneas,
+the captions are what was said; the tooling is bisos.lcnt's (=<<4.19>>=: =whisper-sbom.pcs=, the
+=caption*= verbs of =audio/audioProc.spcs=), released as 0.20. The video's =.vtt= and =captionLexicon=,
+the three screencasts' =\pnote=s as said. Lessons in the =lcnt-multimedia= and =seeded-cs-commands=
+skills and in =/bx-session-verify=.
+
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- c856487
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 41ad4b1
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-workFlow pull]] --- dd9062a
+  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 4c77bf5
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 6f81e8e, then the commit of this update
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt bxObjects/aiTemplates-DE bxObjects/aiTemplates-workFlow bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/lcnt: [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.lcnt]] --- 0.20,
+  for hosts that run the PyPI copy. It is the release of =recordFrame= (4.18) and the captions (4.19):
+  the "not released" line of the 2026-12-02 entry no longer applies.
+- bisos-pip/lcnt: a new script, =whisper-sbom.pcs=, and a changed seed, =lcntAudio-seed.cs=: hosts with
+  the editable install need
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/lcnt/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+  (until then a plant runs the old seed, without the caption verbs).
+- A host that makes captions: =whisper-sbom.pcs -i sbom_fullUpdate= once (faster-whisper in an isolated
+  venv, the 3 GB large-v3 model).
+- bxlcnt (EmacsConf26): the final video and its captioned copy are not in git (=video/.gitignore=); its
+  =.vtt= is. The four =video/derived-*.mp4= in git are still the 5 s placeholders; the real recordings
+  are on this host only: copy them from here.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
