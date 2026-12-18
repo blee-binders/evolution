@@ -1278,6 +1278,42 @@ After the pull:
   =.vtt= is. The four =video/derived-*.mp4= in git are still the 5 s placeholders; the real recordings
   are on this host only: copy them from here.
 
+* Pull On Other Hosts <2026-12-18 Fri>
+
+** TODO Pull on other hosts --- 2026-12-18, session at /bisos/git/auth/bxRepos/bisos-pip/b
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-18
+:END:
+
+RevealAudioSpanSlides, a music track across several Reveal slides, and its LCNT driver (bisos-pip/lcnt
+AI-WorkPlan Stage 7: the plugin =<<7.3>>=, the driver =<<7.4>>=, =:audioSpanSrc=, silence and albums =<<7.6>>=),
+first used in the narrated photo album =photosAudioSpan-yalda= (bro_lcntBases-rawBisos, its Stage 2). Pulled
+to reproduce and listen to that example on another box: its =README.org=, "From Scratch Build".
+
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- 6060e4c
+  [[bashRun:git -C /bisos/git/bxRepos/blee/env3 pull]] --- a148551
+  [[bashRun:git -C /bisos/git/bxRepos/blee pull]] --- 2d2ff4f
+  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bxtex pull]] --- ddeb344
+  [[bashRun:git -C /bisos/git/bxRepos/bisos/lcnt pull]] --- a3a6f25
+  [[bashRun:git -C /bisos/git/bxRepos/bisos/defaults pull]] --- 347374a
+  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 1949ef6
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 5d45940, then the commit of this update
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt blee/env3 blee bxlcnt/bxtex bisos/lcnt bisos/defaults bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/lcnt: not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/lcnt/py3]] (0.20 on PyPI) ---
+  the span driver, =silence=, =audioSelect sil-<ms>= (lcntAudio_csu.py, lcntAudio_seedInfo.py), 1791d12 6060e4c.
+  Hosts with the editable install take it with the pull; no script was added or renamed.
+- bisos-pip/lcnt: =revealJs-sbom.pcs= makes the link =reveal.js-audio-span-slides= -> the repo's
+  =revealAudioSpanSlides/= (with reveal.js-menu), and =lcntCore-sbom.pcs= now installs =python3-pylatexenc=
+  (the photo dblock's =latexencode=): run both sboms once on a host that builds such decks.
+- blee/env3: reload =dblocks/dblock-comeega-latex-pres.el= and =dblocks/dblock-comeega-latex-image.el= in a
+  running Blee (=load-file=), or start a new one.
+- bxlcnt/bro_lcntBases-rawBisos (yalda): the tts and the silences are not in git; =lcntProc.sh -i
+  beamerDerivedFullBuild=, run from Blee, makes them with the deck (=audio/audioProc.spcs -i audioBuild=).
+  The span tracks and the =<label>.mp3= links are in git.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
