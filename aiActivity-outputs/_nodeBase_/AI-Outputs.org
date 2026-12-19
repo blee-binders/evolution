@@ -1314,6 +1314,40 @@ After the pull:
   beamerDerivedFullBuild=, run from Blee, makes them with the deck (=audio/audioProc.spcs -i audioBuild=).
   The span tracks and the =<label>.mp3= links are in git.
 
+* Pull On Other Hosts <2026-12-19 Sat>
+
+** TODO Pull on other hosts --- 2026-12-19, session at /bisos/git/auth/bxRepos/bisos-pip/b
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-19
+:END:
+
+RevealAudioSpanSlides moved out of bisos-pip/lcnt into its own repo, =bisos-web/revealAudioSpanSlides=, to be
+offered as a reveal.js plugin on npm (its AI-WorkPlan.org: Stage 2 spec and implementation, Stage 3 a pure
+dispenser, Stage 4 publishing). lcnt keeps the driver (its Stage 7) and adds =<<7.8>>=, a mixed span track
+made by the build. Skills: =lcnt-multimedia= (audio spans), =bs-blee-emacs-server= (no =find-file= in dblock
+elisp); =/bx-git-pull-list-add= now writes clone lines. Follows the 2026-12-18 entry above.
+
+  [[bashRun:git clone git@mb2_github:bisos-web/revealAudioSpanSlides.git /bisos/git/bxRepos/bisos-web/revealAudioSpanSlides]] --- d1449bd
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- f944ac2
+  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- f5052cc
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- a4168d3
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-workFlow pull]] --- 741a0a5
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- beeb87c, then the commit of this update
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt bxlcnt/bro_lcntBases-rawBisos bxObjects/aiTemplates-DE bxObjects/aiTemplates-workFlow blee-binders/evolution; do git -C $d pull; done]]
+
+The clone comes first: the lcnt pull deletes =revealAudioSpanSlides/= from lcnt, where the
+=/usr/local/lib/node_modules/reveal.js-audio-span-slides= link of 2026-12-18 points.
+
+After the pull:
+- bisos-web/revealAudioSpanSlides + bisos-pip/lcnt: re-make the plugin link to the new clone,
+  [[bashRun:revealJs-sbom.pcs -i sbom_fullUpdate]] (it runs =sudo ln -sfn=; the npm installs are skipped).
+- bisos-pip/lcnt: not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/lcnt/py3]] (0.20 on PyPI) ---
+  the plugin link's target (=lcntMultiMediaInfo.py=), f944ac2; and the 2026-12-18 span work (1791d12, 6060e4c).
+  Hosts with the editable install take it with the pull; no script added or renamed.
+- bxObjects/aiTemplates-DE, aiTemplates-workFlow: skills and a command changed, none added or renamed: no
+  =assemblyUpdate=.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
