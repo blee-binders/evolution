@@ -1392,6 +1392,33 @@ After the pull:
 - bxObjects/aiTemplates-DE, aiTemplates-workFlow: skills and a command changed, none added or renamed: no
   =assemblyUpdate=.
 
+* Pull On Other Hosts <2026-12-20 Sun>
+
+** TODO Pull on other hosts --- 2026-12-20, session at /bisos/git/auth/bxRepos/bxlcnt/bro_lcntBases-rawBisos/lcnt/lgpc/rawBisos/permanent/examples/aiActivity_EmacsConf26
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-20
+:END:
+
+The EmacsConf26 talk's =mailings/= sub, the first AI-Activity of type marmee: the announcement mailing
+and a LinkedIn post; a new =marmee/= activity template; two MTDT fixes in Blee (=unintern= on Emacs 31,
+the =bx:mtdt:content/actions= dblock), both in "Defects --- Blee Packages" above. Skills:
+=bs-blee-emacs-server=, =blee-pkg-authorship=.
+
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 971d96f
+  [[bashRun:git -C /bisos/git/bxRepos/blee/mtdt-mailing pull]] --- 13b16e7
+  [[bashRun:git -C /bisos/git/bxRepos/blee/env3 pull]] --- ab54cf8
+  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 9caabbb
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 9b70800, then the commit of this update
+  [[bashRun:cd /bisos/git/bxRepos && for d in bxObjects/aiTemplates-DE blee/mtdt-mailing blee/env3 bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bxObjects/aiTemplates-DE: a new activity, =marmee/=: re-assemble the templates bases so they carry
+  it, [[bashRun:aiActivityAssemble.cs -i assemblyUpdate]]. (=assemblyCheck= raised an AttributeError
+  in =cs.py= =applyMethodBasedOnContext= on this host on 2026-12-20; not looked into.)
+- blee/mtdt-mailing, blee/env3: =b:mtdt:mailings.el= and =dblocks/dblock-org-mailings.el= changed: a
+  running Blee keeps the old definitions until they are reloaded or Blee restarts.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
