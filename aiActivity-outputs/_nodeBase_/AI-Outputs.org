@@ -935,6 +935,50 @@ commands. The link types exist (2026-11-02); the dblock writers do not produce t
 - *Where the button idioms are described*: the =blee-panel-authorship= skill, "Clickable shell
   commands".
 
+* Defects --- Blee Packages
+
+** DONE MTDT re-derive (and so Compose) fails on Emacs 31: =unintern= needs its obarray
+:PROPERTIES:
+:REPO: /bisos/git/bxRepos/blee/mtdt-mailing
+:FOUND: 2026-12-19
+:END:
+
+- *Where*: =b:mtdt:mailings.el=, =b:mtdt:derive|func= (=(unintern $funcName)=, line 802) and
+  =b:mtdt:derive/funcUnintern= (=(unintern $funcName nil)=, line 901).
+- *What*: in Emacs 31.1 =unintern= takes exactly two arguments (arity =(2 . 2)=). The one-argument
+  call raises =(wrong-number-of-arguments unintern 1)=. =(unintern sym nil)= still works.
+- *Impact*: the first derive of a mailing works (nothing to unintern yet); every re-derive fails.
+  Compose re-derives, so Compose from a mailing's =#+BEGIN_COMMENT= action link
+  (=b:mtdt:mfp/compose=) and from Acts -> MTDT Mailings -> With Current Buffer fails. Clicked as an
+  =elisp:= link, the error is masked: org's =org-link-open= catches the inner
+  =wrong-number-of-arguments= and retries the follow function with one argument, reporting
+  =(wrong-number-of-arguments org-link--open-elisp 1)=. When an =elisp:= link reports that, call
+  the form directly (=M-:=) to see the real error.
+- *Fix*: both calls pass =obarray= (2026-12-19, committed in =blee/mtdt-mailing=). Loaded into the
+  running Blee, where derive twice in a row works.
+- *Checked*: no other one-argument =unintern= in =blee/= (=tabbar.el= passes its own obarray, Doom
+  passes =nil=).
+- *Left*: pull =blee/mtdt-mailing= on the other hosts.
+
+** TODO MTDT mailing action-line dblock =bx:mtdt:content/actions= emitted dead links
+:PROPERTIES:
+:REPO: /bisos/git/bxRepos/blee/env3
+:FOUND: 2026-12-19
+:END:
+
+- *Where*: =dblocks/dblock-org-mailings.el=, =org-dblock-write:bx:mtdt:content/actions=.
+- *What*: it emitted =mtdt:setup-and-compose/with-curBuffer= and =mtdt:setup-and-originate/...=
+  links (no longer defined), always a "Visit ./mailing.ttytex" link, and called the undefined
+  =mtdt:mailing:params|from-buf= (its value unused), so the dblock failed before inserting anything.
+- *Fix* (2026-12-19, committed in =blee/env3=): it emits Browser Preview | message-mode |
+  Derive+Select (=b:mtdt:mfp/deriveAndSelect=) | Compose (=b:mtdt:mfp/compose=) | MTDT Menu; Visit
+  ./mailing.ttytex only when that file exists; Originate dropped (no =b:mtdt= equivalent). Inside a
+  =#+BEGIN_COMMENT= it emits the line alone, elsewhere it wraps it in its own comment. Verified in
+  Mohsen's Blee in =org-msg-edit-mode= (marker =#+BEGIN:=) and in a scratch org buffer.
+- *Left*: pull =blee/env3= on the other hosts. The =X-Tmp-MailingPath-{ltr,rtl}= links still call the
+  undefined =mtdt:mailing:baseDir|set=. The =mtdt-mailing/examples/mailings/*.orgMsg= still carry the
+  old hand-written =mcdt:= links: update them by this dblock.
+
 * PyPI Releases Pending --- bisos-pip Packages
 
 Checked against PyPI on 2026-11-02 (bxGenesis/start WorkPlan 2.1). Releasing is the user's
