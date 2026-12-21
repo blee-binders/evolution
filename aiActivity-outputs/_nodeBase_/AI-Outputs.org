@@ -1419,6 +1419,33 @@ After the pull:
 - blee/mtdt-mailing, blee/env3: =b:mtdt:mailings.el= and =dblocks/dblock-org-mailings.el= changed: a
   running Blee keeps the old definitions until they are reloaded or Blee restarts.
 
+* Pull On Other Hosts <2026-12-21 Mon>
+
+** TODO Pull on other hosts --- 2026-12-21, session at /bisos/git/auth/bxRepos/bisos-pip/av
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-21
+:END:
+
+bisos.av, the audio/video layer under bisos.lcnt: its base, =avDispense= (an examples menu that
+dispenses PDF, image, audio and video with impressive, pdfpc, evince, okular, feh, mpv, vlc),
+=av-sbom.pcs=, and niching: =avDispense.ncs= (first one in the yalda example). Skills:
+=bisos-pip-setup-py=, =sbom-authoring=, =writing-cs-commands=, =seeded-cs-commands=.
+
+  [[bashRun:git clone git@mb2_github:bisos-pip/av.git /bisos/git/bxRepos/bisos-pip/av]] --- 44f4c31 (new on other hosts; the yalda =avDispense.ncs= needs it installed)
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- f3736d1
+  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 2076965
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- a5ed2e3, then the commit of this update
+  [[bashRun:cd /bisos/git/bxRepos && for d in bxObjects/aiTemplates-DE bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/av: not on PyPI; install it from the clone, which puts =avDispense-seed.cs=,
+  =avDispense.cs= and =av-sbom.pcs= on PATH:
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/av/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+  Then, for the players: [[bashRun:av-sbom.pcs -i sbom_fullUpdate]].
+- bxlcnt/bro_lcntBases-rawBisos: =photosAudioSpan-yalda/avDispense.ncs= runs only after the install above.
+- bxObjects/aiTemplates-DE: four skills changed, none added or renamed: no =assemblyUpdate=.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
