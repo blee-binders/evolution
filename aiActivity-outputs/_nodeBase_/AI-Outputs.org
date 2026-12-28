@@ -1210,215 +1210,6 @@ curl -s -o /dev/null -w '%{http_code}\n' http://<name>.internal/
 
 It needs the new bisos.banna and the packages that call it, or their editable copies.
 
-* Pull On Other Hosts <2026-11-30 Mon>
-
-** TODO Pull on other hosts --- 2026-11-30, session at /bisos/git/auth/bxRepos/bisos-pip/b
-:PROPERTIES:
-:REPO: other hosts
-:FOUND: 2026-11-30
-:END:
-
-The EmacsConf26 talk (bxlcnt, its AI-WorkPlan.org =<<4.1>>= to =<<4.3>>=): a narrated Reveal deck under
-the title "Team-Oriented AI-Activity: Beyond the Chatbot", with a prior-art slide and an AI-disclosure
-slide; its audio now made by the build (bisos.lcnt's =audioProc.spcs= replaces =mmUniteAudio.sh=,
-bisos-pip/lcnt =<<4.16>>=); the topology figures of bisos.aiActivity with their typos fixed; the
-prior-art survey updated; LCNT and LibreOffice Draw skill lessons; the Reveal templates loading
-reveal.js 6's plugin paths.
-
-The pulls:
-- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- 2a404bf  (audioProc.spcs: deck frames, rec- mp3s, audioBuild)
-- [[bashRun:git -C /bisos/git/bxRepos/bisos/lcnt pull]] --- d97cc02  (audio in beamerDerivedFullBuild; releases carry the audio)
-- [[bashRun:git -C /bisos/git/bxRepos/bisos/defaults pull]] --- d6dabfe  (Reveal templates: reveal.js 6; mmUniteAudio.sh obsolete)
-- [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/aiActivity pull]] --- e2c7340  (topology figures; PriorAndSimilarArt updated)
-- [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 352fb7f  (lcnt-*, libreoffice-draw, bs-blee-emacs-server skills)
-- [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- aef5e4a  (EmacsConf26 4.1 to 4.3)
-- [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- (this commit, last: it holds this entry)
-- All of them:
-  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt bisos/lcnt bisos/defaults bisos-pip/aiActivity bxObjects/aiTemplates-DE bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
-
-After the pull:
-- bisos-pip/lcnt: 0.17 is on PyPI, for hosts that run the PyPI copy:
-  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.lcnt]] --- 0.17
-- bisos-pip/lcnt: not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/lcnt/py3]] (0.17 on PyPI) --- the
-  audio tool (audioBuild, narrationsExtract, recImport, audioClean, audioOrphans; deck frames;
-  rec-<label>.mp3), 2a404bf. bisos/lcnt's =beamerDerivedFullBuild= calls =audioBuild=: a host on the
-  PyPI copy gets "audioBuild: fail" for a document with =audio/audioProc.spcs= until this release.
-- bisos/defaults: the Reveal templates now load reveal.js 6's =dist/plugin/= paths. A host whose
-  =/usr/local/lib/node_modules/reveal.js= is older than 6 gets Reveal decks without zoom, notes,
-  search, markdown or highlighting until =revealJs-sbom.pcs= (bisos.lcnt) brings reveal.js 6.
-- bxlcnt (EmacsConf26): the frame images and the tts are not in git. Correction (2026-12-02): nor are
-  the =audio/<label>.mp3= links (never committed), and there are no recordings yet: the build makes
-  what plays. To view the deck, in
-  =lcnt/lgpc/rawBisos/permanent/examples/aiActivity_EmacsConf26/=: =lcntProc.sh -i
-  beamerDerivedFullBuild= (from Blee, or with =G_emacsServerPid= exported; Piper from
-  =piperTts-sbom.pcs=); it makes the audio too.
-
-* Pull On Other Hosts <2026-12-02 Wed>
-
-** TODO Pull on other hosts --- 2026-12-02, session at /bisos/git/auth/bxRepos/bisos-pip/b
-:PROPERTIES:
-:REPO: other hosts
-:FOUND: 2026-12-02
-:END:
-
-The EmacsConf26 talk ready to finalize (bxlcnt, its AI-WorkPlan.org =<<4.1>>= Results): Mohsen's edits
-reviewed and fixed, slides 40--43 reordered, four video frames with placeholders in =video/=; the rule
-for =audio/<label>.mp3= links in git planned and on hold (bisos-pip/lcnt =<<4.17>>=); five lessons in
-the =lcnt-multimedia= and =lcnt-ttytex-authoring= skills; the correction of the 2026-11-30 entry.
-Then =audioProc.spcs -i recordFrame <label>= (bisos-pip/lcnt =<<4.18>>=): any frame recorded from a
-silent =rec-<label>.mp3=, Audacity opened with its export preset; =recordCmnds= lists the frames.
-
-  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- d529278
-  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- d88e563
-  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 9d00a59
-  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 96ba875, then the commit of this update
-  [[bashRun:cd /bisos/git/bxRepos && for d in bxObjects/aiTemplates-DE bisos-pip/lcnt bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
-
-After the pull:
-- bisos-pip/lcnt: [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.lcnt]] --- 0.18,
-  for hosts that run the PyPI copy. It is the release of the audio tool (2a404bf): the "not released"
-  line of the 2026-11-30 entry no longer applies.
-- bisos-pip/lcnt: not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/lcnt/py3]] (0.18 on PyPI)
-  --- =recordFrame=, the placeholder rule and the Audacity export preset (4.18), d88e563. Hosts with the
-  editable install have it with the pull.
-- A host that records narration needs Audacity (=apt install audacity=, 3.7 tested) and a sound device.
-- bxlcnt (EmacsConf26): the four videos are not in git (=video/.gitignore=); without them Reveal shows
-  nothing on slides 2, 15, 17 and 38. Copy them from this host, or make the placeholders with the ffmpeg
-  line of the =lcnt-multimedia= skill ("A video for a frame"). The audio links are not in git either:
-  =lcntProc.sh -i beamerDerivedFullBuild= makes them.
-
-* Pull On Other Hosts <2026-12-09 Wed>
-
-** TODO Pull on other hosts --- 2026-12-09, session at /bisos/git/auth/bxRepos/bxlcnt/bro_lcntBases-rawBisos/lcnt/lgpc/rawBisos/permanent/examples/aiActivity_EmacsConf26
-:PROPERTIES:
-:REPO: other hosts
-:FOUND: 2026-12-09
-:END:
-
-Captions of the EmacsConf26 final video (bxlcnt, its AI-WorkPlan.org =<<4.4>>=): Whisper replaces aeneas,
-the captions are what was said; the tooling is bisos.lcnt's (=<<4.19>>=: =whisper-sbom.pcs=, the
-=caption*= verbs of =audio/audioProc.spcs=), released as 0.20. The video's =.vtt= and =captionLexicon=,
-the three screencasts' =\pnote=s as said. Lessons in the =lcnt-multimedia= and =seeded-cs-commands=
-skills and in =/bx-session-verify=.
-
-  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- c856487
-  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 41ad4b1
-  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-workFlow pull]] --- dd9062a
-  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 4c77bf5
-  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 6f81e8e, then the commit of this update
-  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt bxObjects/aiTemplates-DE bxObjects/aiTemplates-workFlow bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
-
-After the pull:
-- bisos-pip/lcnt: [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.lcnt]] --- 0.20,
-  for hosts that run the PyPI copy. It is the release of =recordFrame= (4.18) and the captions (4.19):
-  the "not released" line of the 2026-12-02 entry no longer applies.
-- bisos-pip/lcnt: a new script, =whisper-sbom.pcs=, and a changed seed, =lcntAudio-seed.cs=: hosts with
-  the editable install need
-  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/lcnt/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
-  (until then a plant runs the old seed, without the caption verbs).
-- A host that makes captions: =whisper-sbom.pcs -i sbom_fullUpdate= once (faster-whisper in an isolated
-  venv, the 3 GB large-v3 model).
-- bxlcnt (EmacsConf26): the final video and its captioned copy are not in git (=video/.gitignore=); its
-  =.vtt= is. The four =video/derived-*.mp4= in git are still the 5 s placeholders; the real recordings
-  are on this host only: copy them from here.
-
-* Pull On Other Hosts <2026-12-18 Fri>
-
-** TODO Pull on other hosts --- 2026-12-18, session at /bisos/git/auth/bxRepos/bisos-pip/b
-:PROPERTIES:
-:REPO: other hosts
-:FOUND: 2026-12-18
-:END:
-
-RevealAudioSpanSlides, a music track across several Reveal slides, and its LCNT driver (bisos-pip/lcnt
-AI-WorkPlan Stage 7: the plugin =<<7.3>>=, the driver =<<7.4>>=, =:audioSpanSrc=, silence and albums =<<7.6>>=),
-first used in the narrated photo album =photosAudioSpan-yalda= (bro_lcntBases-rawBisos, its Stage 2). Pulled
-to reproduce and listen to that example on another box: its =README.org=, "From Scratch Build".
-
-  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- 6060e4c
-  [[bashRun:git -C /bisos/git/bxRepos/blee/env3 pull]] --- a148551
-  [[bashRun:git -C /bisos/git/bxRepos/blee pull]] --- 2d2ff4f
-  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bxtex pull]] --- ddeb344
-  [[bashRun:git -C /bisos/git/bxRepos/bisos/lcnt pull]] --- a3a6f25
-  [[bashRun:git -C /bisos/git/bxRepos/bisos/defaults pull]] --- 347374a
-  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 1949ef6
-  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 5d45940, then the commit of this update
-  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt blee/env3 blee bxlcnt/bxtex bisos/lcnt bisos/defaults bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
-
-After the pull:
-- bisos-pip/lcnt: not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/lcnt/py3]] (0.20 on PyPI) ---
-  the span driver, =silence=, =audioSelect sil-<ms>= (lcntAudio_csu.py, lcntAudio_seedInfo.py), 1791d12 6060e4c.
-  Hosts with the editable install take it with the pull; no script was added or renamed.
-- bisos-pip/lcnt: =revealJs-sbom.pcs= makes the link =reveal.js-audio-span-slides= -> the repo's
-  =revealAudioSpanSlides/= (with reveal.js-menu), and =lcntCore-sbom.pcs= now installs =python3-pylatexenc=
-  (the photo dblock's =latexencode=): run both sboms once on a host that builds such decks.
-- blee/env3: reload =dblocks/dblock-comeega-latex-pres.el= and =dblocks/dblock-comeega-latex-image.el= in a
-  running Blee (=load-file=), or start a new one.
-- bxlcnt/bro_lcntBases-rawBisos (yalda): the tts and the silences are not in git; =lcntProc.sh -i
-  beamerDerivedFullBuild=, run from Blee, makes them with the deck (=audio/audioProc.spcs -i audioBuild=).
-  The span tracks and the =<label>.mp3= links are in git.
-
-* Pull On Other Hosts <2026-12-19 Sat>
-
-** TODO Pull on other hosts --- 2026-12-19, session at /bisos/git/auth/bxRepos/bisos-pip/b
-:PROPERTIES:
-:REPO: other hosts
-:FOUND: 2026-12-19
-:END:
-
-RevealAudioSpanSlides moved out of bisos-pip/lcnt into its own repo, =bisos-web/revealAudioSpanSlides=, to be
-offered as a reveal.js plugin on npm (its AI-WorkPlan.org: Stage 2 spec and implementation, Stage 3 a pure
-dispenser, Stage 4 publishing). lcnt keeps the driver (its Stage 7) and adds =<<7.8>>=, a mixed span track
-made by the build. Skills: =lcnt-multimedia= (audio spans), =bs-blee-emacs-server= (no =find-file= in dblock
-elisp); =/bx-git-pull-list-add= now writes clone lines. Follows the 2026-12-18 entry above.
-
-  [[bashRun:git clone git@mb2_github:bisos-web/revealAudioSpanSlides.git /bisos/git/bxRepos/bisos-web/revealAudioSpanSlides]] --- d1449bd
-  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/lcnt pull]] --- f944ac2
-  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- f5052cc
-  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- a4168d3
-  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-workFlow pull]] --- 741a0a5
-  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- beeb87c, then the commit of this update
-  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/lcnt bxlcnt/bro_lcntBases-rawBisos bxObjects/aiTemplates-DE bxObjects/aiTemplates-workFlow blee-binders/evolution; do git -C $d pull; done]]
-
-The clone comes first: the lcnt pull deletes =revealAudioSpanSlides/= from lcnt, where the
-=/usr/local/lib/node_modules/reveal.js-audio-span-slides= link of 2026-12-18 points.
-
-After the pull:
-- bisos-web/revealAudioSpanSlides + bisos-pip/lcnt: re-make the plugin link to the new clone,
-  [[bashRun:revealJs-sbom.pcs -i sbom_fullUpdate]] (it runs =sudo ln -sfn=; the npm installs are skipped).
-- bisos-pip/lcnt: not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/lcnt/py3]] (0.20 on PyPI) ---
-  the plugin link's target (=lcntMultiMediaInfo.py=), f944ac2; and the 2026-12-18 span work (1791d12, 6060e4c).
-  Hosts with the editable install take it with the pull; no script added or renamed.
-- bxObjects/aiTemplates-DE, aiTemplates-workFlow: skills and a command changed, none added or renamed: no
-  =assemblyUpdate=.
-
-* Pull On Other Hosts <2026-12-20 Sun>
-
-** TODO Pull on other hosts --- 2026-12-20, session at /bisos/git/auth/bxRepos/bxlcnt/bro_lcntBases-rawBisos/lcnt/lgpc/rawBisos/permanent/examples/aiActivity_EmacsConf26
-:PROPERTIES:
-:REPO: other hosts
-:FOUND: 2026-12-20
-:END:
-
-The EmacsConf26 talk's =mailings/= sub, the first AI-Activity of type marmee: the announcement mailing
-and a LinkedIn post; a new =marmee/= activity template; two MTDT fixes in Blee (=unintern= on Emacs 31,
-the =bx:mtdt:content/actions= dblock), both in "Defects --- Blee Packages" above. Skills:
-=bs-blee-emacs-server=, =blee-pkg-authorship=.
-
-  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 971d96f
-  [[bashRun:git -C /bisos/git/bxRepos/blee/mtdt-mailing pull]] --- 13b16e7
-  [[bashRun:git -C /bisos/git/bxRepos/blee/env3 pull]] --- ab54cf8
-  [[bashRun:git -C /bisos/git/bxRepos/bxlcnt/bro_lcntBases-rawBisos pull]] --- 9caabbb
-  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 9b70800, then the commit of this update
-  [[bashRun:cd /bisos/git/bxRepos && for d in bxObjects/aiTemplates-DE blee/mtdt-mailing blee/env3 bxlcnt/bro_lcntBases-rawBisos blee-binders/evolution; do git -C $d pull; done]]
-
-After the pull:
-- bxObjects/aiTemplates-DE: a new activity, =marmee/=: re-assemble the templates bases so they carry
-  it, [[bashRun:aiActivityAssemble.cs -i assemblyUpdate]]. (=assemblyCheck= raised an AttributeError
-  in =cs.py= =applyMethodBasedOnContext= on this host on 2026-12-20; not looked into.)
-- blee/mtdt-mailing, blee/env3: =b:mtdt:mailings.el= and =dblocks/dblock-org-mailings.el= changed: a
-  running Blee keeps the old definitions until they are reloaded or Blee restarts.
-
 * Pull On Other Hosts <2026-12-21 Mon>
 
 ** TODO Pull on other hosts --- 2026-12-21, session at /bisos/git/auth/bxRepos/bisos-pip/av
@@ -1445,6 +1236,58 @@ After the pull:
   Then, for the players: [[bashRun:av-sbom.pcs -i sbom_fullUpdate]].
 - bxlcnt/bro_lcntBases-rawBisos: =photosAudioSpan-yalda/avDispense.ncs= runs only after the install above.
 - bxObjects/aiTemplates-DE: four skills changed, none added or renamed: no =assemblyUpdate=.
+
+* Pull On Other Hosts <2026-12-28 Mon>
+
+** TODO Pull on other hosts --- 2026-12-28, session at /bisos/git/auth/bxRepos/bisos-pip/av
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-28
+:END:
+
+PyCS rpyc services as CBMs (bisos-pip/facter Stage 2): performers on banna TCP ports, bound to
+their SAP's address, performing only their own commands; the Materializer (bisos.capability
+=cbaMaterializer=: one CBS, a variant per branch of the CBM tree); facter and siteRegistrars as
+CBMs with rpyc and site leaves, and a dummy site for Generic-Public regression. bisos.cmdb as
+the CMDB layer (its plan; Container is now Platform); bisos.netbox, NetBox at =netbox.internal=.
+Model terms (Materializer, Rpyc-Reach) and skills (cbm-authorship, cbm-package-authorship,
+bisos-pip-setup-py).
+
+  [[bashRun:git clone git@mb2_github:bisos-pip/netbox.git /bisos/git/bxRepos/bisos-pip/netbox]] --- 3d876ac (new on other hosts; bisos/bsip4's =bxRepos-gitist.pcs= and the leaf =site/hereWeb/netbox= name it)
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/banna pull]] --- e980707
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/b pull]] --- 812f365
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/capability pull]] --- da90145
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/siteRegistrars pull]] --- ae50e64
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/facter pull]] --- 75ca8b2
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/cmdb pull]] --- a6e7185
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- c215865
+  [[bashRun:git -C /bisos/git/bxRepos/bxGenesis/start pull]] --- ce6cb60
+  [[bashRun:git -C /bisos/git/bxRepos/bisos/bsip4 pull]] --- f967bc1
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/bisos-core pull]] --- e964d0d
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- bbc386a
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 4d62c0d, then the commit of this update
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/banna bisos-pip/b bisos-pip/capability bisos-pip/siteRegistrars bisos-pip/facter bisos-pip/cmdb bxObjects/bro_rawBisos bxGenesis/start bisos/bsip4 blee-binders/bisos-core bxObjects/aiTemplates-DE blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/netbox: not on PyPI; install it from the clone (puts =netbox-cbs.pcs= and its files on PATH):
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/netbox/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- bisos-pip/facter: =py3/bin/= renamed (=facter-cbs.pcs=, =facter-sbom.pcs=, =facter-roPerf-sysd.pcs=):
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/facter/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- bisos-pip/siteRegistrars: =py3/bin/= renamed (=siteRegistrars-cbs.pcs=, =-sbom.pcs=, =-roPerf-sysd.pcs=):
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- bisos-pip/cmdb: =py3/bin/= renamed (=cmdbPltfrmRepo.cs=, =cmdbPltfrmVMs.cs=; =cmdbSiteCntnrs.cs= removed):
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/cmdb/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/b/py3]] (0.96 on PyPI) --- performer binding, perfCsuList, 812f365
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/banna/py3]] (0.49 on PyPI) --- performer TCP ports, netbox, e980707
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]] (0.30 on PyPI) --- the Materializer, da90145
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3]] (0.67 on PyPI) --- CBS, leaves, ae50e64
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/facter/py3]] (1.34 on PyPI) --- CBS renames, Materializer, 75ca8b2
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/cmdb/py3]] (0.13 on PyPI) --- cntnr -> pltfrm, a6e7185
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/netbox/py3]] (not on PyPI) --- bisos.netbox 0.1, 3d876ac
+- bxObjects/bro_rawBisos: new leaves =collective/rpyc/siteRegistrars=, =site/rpyc/siteRegistrars=,
+  =site/hereWeb/netbox= (gates =available=); the facterPerf capability changed: re-materialize it where
+  its leaf is enabled. The leaves' =verifySpec= ={materializer}= needs this bisos.capability.
+- bxObjects/aiTemplates-DE: skills and tools changed, none added or renamed: no =assemblyUpdate=.
 
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
