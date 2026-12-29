@@ -1295,6 +1295,52 @@ After the pull:
   [[bashRun:cmdbNetbox.cs -i netboxSync]] projects the site's record into NetBox.
 - bxObjects/aiTemplates-DE: skills and tools changed, none added or renamed: no =assemblyUpdate=.
 
+* Pull On Other Hosts <2026-12-29 Tue>
+
+** TODO Pull on other hosts --- 2026-12-29, session at /bisos/git/auth/bxRepos/bisos-pip/av
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-29
+:END:
+
+Capabilities of the platform: the CBM tree gains sub-realms and the machinery level
+(=platform/virt/sysd/=); bisos.platform detects the PlatformModel (=pure=, =host.kvm=, =guest.kvm=,
+=container.docker.sysd=, ...; =Models= renamed =ModelTag=); bisos.capability qualifies a CBS on it
+(=cba_seed.setup(platformModels=)=) and enables pkgd units (unit files that come with a package).
+New leaves =platform/virt/sysd/dockerProc= (Docker and Podman) and =platform/virt/sysd/kvm= (the new
+bisos.kvm), both gated =available= and not yet materialized. Skills: cbm-authorship, sbom-authoring.
+
+  [[bashRun:git clone git@mb2_github:bisos-pip/kvm /bisos/git/bxRepos/bisos-pip/kvm]] --- 4e4f7a8 (new on other hosts; bisos/bsip4's =bxRepos-gitist.pcs= and the leaf =platform/virt/sysd/kvm= name it)
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/platform pull]] --- 97850df
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/capability pull]] --- 29d1627
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/dockerProc pull]] --- 4b17bd2
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- 6cfba3a
+  [[bashRun:git -C /bisos/git/bxRepos/bisos/bsip4 pull]] --- 7fa4bb0
+  [[bashRun:git -C /bisos/git/bxRepos/bxGenesis/start pull]] --- 563e261
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/bisos-core pull]] --- b1bfc8d
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 7cc7291
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 6f06a0f, then the commit of this entry
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/platform bisos-pip/capability bisos-pip/dockerProc bxObjects/bro_rawBisos bisos/bsip4 bxGenesis/start blee-binders/bisos-core bxObjects/aiTemplates-DE blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/kvm: not on PyPI; install it from the clone (puts =kvm-cbs.pcs=, =kvm-sbom.pcs=,
+  =kvm-assemble.cs= on PATH, and bisos.kvm where its leaf imports it):
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/kvm/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- bisos-pip/dockerProc: =py3/bin/= gained =dockerProc-cbs.pcs=, =dockerProcCbs-sbom.pcs=,
+  =dockerProc-assemble.cs=:
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/dockerProc/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- bisos-pip/capability, for hosts that run the PyPI copy (it predates this work):
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.capability]] --- 0.31
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/platform/py3]] (0.21 on PyPI) --- PlatformModel, ModelTag, 97850df
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]] (0.31 on PyPI) --- the PlatformModel qualifier, pkgd units, sub-realms, 29d1627
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/dockerProc/py3]] (0.21 on PyPI) --- dockerProc as a capability, 4b17bd2
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/kvm/py3]] (not on PyPI) --- bisos.kvm 0.1, 4e4f7a8
+- bxObjects/bro_rawBisos: new leaves =platform/virt/sysd/dockerProc= and =platform/virt/sysd/kvm= (gates
+  =available=; absolute =cbsSpec=, so the clones above must be installed). Materializing them needs this
+  bisos.capability and bisos.platform; they qualify only on a box or guest (dockerProc) and a bare-metal
+  box (kvm), and refuse elsewhere.
+- bxObjects/aiTemplates-DE: skills changed, none added or renamed: no =assemblyUpdate=.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
