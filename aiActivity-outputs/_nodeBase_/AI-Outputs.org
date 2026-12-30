@@ -1434,23 +1434,17 @@ astro-site-authorship, dblock-authoring.
   [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/capability bisos-pip/facter bisos-pip/siteRegistrars bisos-pip/geneweb bisos-pip/cmdb bisos-pip/av bisos-pip/kvm bisos/bsip4 bxObjects/bro_rawBisos bxGenesis/start bxObjects/aiTemplates-DE bxObjects/aiTemplates-workFlow blee-binders/evolution; do git -C $d pull; done]]
 
 After the pull:
-- Must be released first (PyPI), or a fresh platform fails where noted:
-  - bisos.facter (after 1.35): =facterPerf-cbs.pcs=, =facterInv-cbs.pcs= --- else the facter leaves fail
-    (=cbsSpec-unresolvable=): [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/facter/py3]]
-  - bisos.siteRegistrars (after 0.69): the Perf and Inv CBSs --- else both leaves fail:
-    [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3]]
-  - bisos.cntnr (after 0.67): the shim over bisos.platform (=Models.Generic=), commit ae78e5f --- else
-    siteRegistrarsInv's registration fails: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/cntnr/py3]]
-  - bisos.geneweb (after 0.12): the 7.1.0-beta3 pin --- else geneweb's download is a 404:
-    [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/geneweb/py3]]
-  - bisos.capability (after 0.33): =cbs_qualify=, =disqualified=, the platform.internal refresh --- else
-    dockerProc and kvm show "fail (masked)" in a container: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]]
+- Released since (corrected 2026-12-30): bisos.facter 1.36 (the Perf and Inv CBSs), bisos.siteRegistrars
+  0.70 (the Perf and Inv CBSs), bisos.cntnr 0.68 (the shim over bisos.platform, ae78e5f), bisos.geneweb
+  0.13 (the 7.1.0-beta3 pin), bisos.capability 0.34 (=cbs_qualify=, =disqualified=, the platform.internal
+  refresh). A fresh platform that bootstraps from PyPI gets them.
 - bisos-pip/facter and bisos-pip/siteRegistrars: =py3/bin/= scripts added and removed (the split CBSs and
   assembles), so reinstall:
   [[bashRun:cd /bisos/git/bxRepos/bisos-pip/facter/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
   [[bashRun:cd /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
-- For hosts that run the PyPI copies, once released:
+- For hosts that run the PyPI copies:
   [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.facter bisos.siteRegistrars bisos.cntnr bisos.geneweb bisos.capability]]
+  --- 1.36, 0.70, 0.68, 0.13, 0.34
 - bisos/bsip4: a host whose bisos3 already has pipx 1.20 or later (=pipx --version=): reinstall below 1.20,
   then make =/bisos/pipx/venvs/.*.lock= group-writable:
   [[bashRun:sudo -u bisos /bisos/venv/py3/bisos3/bin/pip install --no-cache-dir "pipx<1.20"]]
@@ -1459,6 +1453,60 @@ After the pull:
   (platform.internal); a host's old =/bisos/var/cbm/.../rpyc/siteRegistrars/= records are orphaned.
 - bxObjects/aiTemplates-DE and aiTemplates-workFlow: skills and a command edited, none added or renamed:
   no =assemblyUpdate=.
+
+* Pull On Other Hosts <2026-12-30 Wed>-2
+
+** TODO Pull on other hosts --- 2026-12-30-2, session at /bisos/git/auth/bxRepos/bisos-pip/av
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-30
+:END:
+
+After the previous entry:
+- The CBM walk order is stated at the platform tree's top, =sys/cbm/cbmWalkOrder.spcs=, with repeats
+  (capability 7.1); =fullyMaterialize= fails without it.
+- cmdb is a capability, the leaf =site/induct/cmdb= (enabled): the CMDB sync that fills NetBox (cmdb 2.3).
+- kvmImages is a capability of bisos.vagrantBaseBoxes, the leaf =platform/virt/induct/kvmImages=
+  (available): the Debian 13 UEFI base box of kvm guests, built on a box by bystar (vagrantBaseBoxes 2.1);
+  bsip's =lcaVagrantBinsPrep.sh= is obsolete.
+- Seven placeholder leaves (a README only) and the =house/= tree.
+Skills: cbm-authorship, sbom-authoring.
+
+  [[bashRun:git clone https://github.com/bxObjects/bro_vagrantDebianBaseBoxes.git /bisos/git/bxRepos/bxObjects/bro_vagrantDebianBaseBoxes]] --- c011eb3
+  (new on other hosts: the box specifications kvmImages builds; =kvmImages-assemble.cs= clones it when
+  missing, so this is for hand builds; a host that has it pulls it instead)
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/vagrantBaseBoxes pull]] --- 4cb9e13
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- 50d8435
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/capability pull]] --- 74fbb40
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/cmdb pull]] --- 6e51f98
+  [[bashRun:git -C /bisos/git/bxRepos/bxGenesis/start pull]] --- e4209b3
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/bisos-core pull]] --- c853ac2
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/kvm pull]] --- 146bd0d
+  [[bashRun:git -C /bisos/git/bxRepos/bisos/bsip4 pull]] --- f1d7aba
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- b387534
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/av pull]] --- 91ebc94
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 6c9160f, then the commit of this entry
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/vagrantBaseBoxes bxObjects/bro_rawBisos bisos-pip/capability bisos-pip/cmdb bxGenesis/start blee-binders/bisos-core bisos-pip/kvm bisos/bsip4 bxObjects/aiTemplates-DE bisos-pip/av blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- Not released yet (PyPI), the user releases them with =pypiProc.sh=:
+  - not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]] (0.34 on PyPI) --- the walk
+    order, 74fbb40. Until then a host on the PyPI copy ignores =cbmWalkOrder.spcs=.
+  - not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/cmdb/py3]] (0.14 on PyPI) --- =cmdb-cbs.pcs=,
+    =cmdb-assemble.cs=, 6e51f98. Until then the cmdb leaf logs =cbsSpec-unresolvable=; the walk carries on.
+  - not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/vagrantBaseBoxes/py3]] (0.23 on PyPI) ---
+    kvmImages and =vagrantBaseBoxes-sbom.pcs=, 4cb9e13. Until then the kvmImages leaf (gate available)
+    cannot resolve its CBS.
+- =py3/bin/= scripts added or removed, so reinstall: capability (=cbmWalkOrder-seed.cs=), cmdb
+  (=cmdb-cbs.pcs=, =cmdb-assemble.cs=), vagrantBaseBoxes (=kvmImages-cbs.pcs=, =kvmImages-assemble.cs=,
+  =vagrantBaseBoxes-sbom.pcs= added; =vagrantBaseBoxes-sbom.cs= removed):
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/capability/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/cmdb/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/vagrantBaseBoxes/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- bxObjects/bro_rawBisos: materialize the new leaf =site/induct/cmdb= (after the cmdb release) on a host
+  with the site's NetBox; on a box, =platform/virt/induct/kvmImages= once enabled (after the vagrantBaseBoxes
+  release). The walk order needs the capability release (or the reinstall above) first.
+- bxObjects/aiTemplates-DE: skills edited, none added or renamed: no =assemblyUpdate=.
 
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
