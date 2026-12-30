@@ -1341,6 +1341,65 @@ After the pull:
   box (kvm), and refuse elsewhere.
 - bxObjects/aiTemplates-DE: skills changed, none added or renamed: no =assemblyUpdate=.
 
+* Pull On Other Hosts <2026-12-30 Wed>
+
+** TODO Pull on other hosts --- 2026-12-30, session at /bisos/git/auth/bxRepos/bisos-pip/av
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-30
+:END:
+
+The full CBM walk now covers collective/induct, collective/sysd, collective/hereWeb, pals, site,
+collective/rpyc and platform; bro_rawBisosPlatform (the regression tree) enables its leaves, except
+pltfrmDevelBecome and containerImages. postgres is the leaf =collective/sysd/postgres=, the one server
+of airflow and netbox. containerImages (bro_dockerfiles' base images, built by =bisos=) is a new
+capability of bisos.dockerProc. Supplementary groups move to the CBMs: bisos.banna =platformAccts=
+(bisos, bystar), bisos.capability =cba_groups=; dockerProc adds =docker=, kvm =libvirt= and =kvm=.
+Skills: walkable-tree-planting, cbm-authorship, cbm-package-authorship, bs-blee-emacs-server.
+
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/banna pull]] --- 9685c3f
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/capability pull]] --- 4eafe73
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/dockerProc pull]] --- 83b35cf
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/kvm pull]] --- c798c75
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/postgres pull]] --- 79cbeca
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/airflow pull]] --- 3970553
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/netbox pull]] --- 8e2056c
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/cmdb pull]] --- 48087df
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/facter pull]] --- 1f7b51c
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/av pull]] --- 5259d0d
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- e7b8c5e
+  [[bashRun:git -C /bisos/git/bxRepos/bxGenesis/start pull]] --- 22483cb
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 5f4d368
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- b5e3b79, then the commit of this entry
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/banna bisos-pip/capability bisos-pip/dockerProc bisos-pip/kvm bisos-pip/postgres bisos-pip/airflow bisos-pip/netbox bisos-pip/cmdb bisos-pip/facter bisos-pip/av bxObjects/bro_rawBisos bxGenesis/start bxObjects/aiTemplates-DE blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- bisos-pip/dockerProc: =py3/bin/= gained =containerImages-cbs.pcs=, =containerImages-assemble.cs=:
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/dockerProc/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- bisos-pip/av: =py3/bin/= gained =av-cbs.pcs=, =av-assemble.cs= (since the last pull entry):
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/av/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- For hosts that run the PyPI copies, versions newly on PyPI:
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.capability]] --- 0.32
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.banna]] --- 0.50
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.dockerProc]] --- 0.22
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.kvm]] --- 0.1
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.postgres]] --- 0.11
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.airflow]] --- 0.16
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.netbox]] --- 0.1
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]] (0.32 on PyPI) --- the walk roots, cba_groups, 4eafe73
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/banna/py3]] (0.50 on PyPI) --- platformAccts, 9685c3f
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/dockerProc/py3]] (0.22 on PyPI) --- containerImages, the docker group, 83b35cf
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/kvm/py3]] (0.1 on PyPI) --- the libvirt and kvm groups, c798c75
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/postgres/py3]] (0.11 on PyPI) --- the sysd CBS, postgresAdmin verify, 79cbeca
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/airflow/py3]] (0.16 on PyPI) --- the sbom relies on bisos.postgres, 3970553
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/av/py3]] (0.1 on PyPI) --- av as a capability, 9293f99
+- bxObjects/bro_rawBisos: leaves enabled (dockerProc, kvm, av, facterPerf, both siteRegistrars, netbox) and
+  the new =collective/sysd/postgres=. Until the releases above, do not run a full =fullyMaterialize= on a
+  host on the PyPI copies: dockerProc's and kvm's assembles import the unreleased banna and capability
+  modules, and postgres's verify needs the unreleased postgresAdmin. Where airflow is materialized, it
+  now relies on the postgres leaf (re-materialize postgres, then airflow).
+- bxObjects/aiTemplates-DE: skills changed, none added or renamed: no =assemblyUpdate=.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
