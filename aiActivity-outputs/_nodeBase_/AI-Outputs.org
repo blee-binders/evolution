@@ -1398,6 +1398,68 @@ After the pull:
   [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.capability bisos.banna]]
 - bxObjects/aiTemplates-DE: skills changed, none added or renamed: no =assemblyUpdate=.
 
+* Pull On Other Hosts <2026-12-30 Wed>-1
+
+** TODO Pull on other hosts --- 2026-12-30-1, session at /bisos/git/auth/bxRepos/bisos-pip/av
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-30
+:END:
+
+After the previous entry, from a rawBisosCbm run on a fresh deb13 container:
+- A CBS that does not qualify (PlatformModel, Materializer) is =disqualified=, not a masked failure
+  (capability =cbs_qualify=, 5.8); =fullyMaterialize= ends by rebuilding platform.internal, which now
+  shows every leaf, sub-realms included.
+- The av, netbox and kvm leaves bootstrap their packages from PyPI (their absolute paths failed).
+- rpyc Perf and Inv are two capabilities: =facterPerf=, =facterInv= (new), =siteRegistrarsPerf= and
+  =siteRegistrarsInv= (renamed from =siteRegistrars=), each with its own CBS (facter 2.9, siteRegistrars 2.2).
+- geneweb is pinned to 7.1.0-beta3 (beta2's assets are gone); bisos3's pipx is held below 1.20 (bsip4).
+Skills: cbm-authorship, sbom-authoring, cbm-package-authorship, bs-blee-emacs-server,
+astro-site-authorship, dblock-authoring.
+
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/capability pull]] --- b52d2aa
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/facter pull]] --- 6a0151f
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/siteRegistrars pull]] --- 02114e0
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/geneweb pull]] --- aad333c
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/cmdb pull]] --- 65ea27c
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/av pull]] --- d320e7e
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/kvm pull]] --- 2ce1c1e
+  [[bashRun:git -C /bisos/git/bxRepos/bisos/bsip4 pull]] --- c6d825b
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- 8ab1c17
+  [[bashRun:git -C /bisos/git/bxRepos/bxGenesis/start pull]] --- 3c18120
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 0a0c6ba
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- f41d89f, then the commit of this entry
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-workFlow pull]] --- committed just before this
+  entry (=bx-git-pull-list-add.md=: a new entry per pull point)
+  [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/capability bisos-pip/facter bisos-pip/siteRegistrars bisos-pip/geneweb bisos-pip/cmdb bisos-pip/av bisos-pip/kvm bisos/bsip4 bxObjects/bro_rawBisos bxGenesis/start bxObjects/aiTemplates-DE bxObjects/aiTemplates-workFlow blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- Must be released first (PyPI), or a fresh platform fails where noted:
+  - bisos.facter (after 1.35): =facterPerf-cbs.pcs=, =facterInv-cbs.pcs= --- else the facter leaves fail
+    (=cbsSpec-unresolvable=): [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/facter/py3]]
+  - bisos.siteRegistrars (after 0.69): the Perf and Inv CBSs --- else both leaves fail:
+    [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3]]
+  - bisos.cntnr (after 0.67): the shim over bisos.platform (=Models.Generic=), commit ae78e5f --- else
+    siteRegistrarsInv's registration fails: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/cntnr/py3]]
+  - bisos.geneweb (after 0.12): the 7.1.0-beta3 pin --- else geneweb's download is a 404:
+    [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/geneweb/py3]]
+  - bisos.capability (after 0.33): =cbs_qualify=, =disqualified=, the platform.internal refresh --- else
+    dockerProc and kvm show "fail (masked)" in a container: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]]
+- bisos-pip/facter and bisos-pip/siteRegistrars: =py3/bin/= scripts added and removed (the split CBSs and
+  assembles), so reinstall:
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/facter/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+  [[bashRun:cd /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3 && ./pypiProc.sh -i pkgReInstall edit /bisos/venv/py3/dev-bisos3]]
+- For hosts that run the PyPI copies, once released:
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.facter bisos.siteRegistrars bisos.cntnr bisos.geneweb bisos.capability]]
+- bisos/bsip4: a host whose bisos3 already has pipx 1.20 or later (=pipx --version=): reinstall below 1.20,
+  then make =/bisos/pipx/venvs/.*.lock= group-writable:
+  [[bashRun:sudo -u bisos /bisos/venv/py3/bisos3/bin/pip install --no-cache-dir "pipx<1.20"]]
+- bxObjects/bro_rawBisos: re-materialize the rpyc leaves (facterPerf, facterInv, siteRegistrarsPerf,
+  siteRegistrarsInv), geneweb (beta3; an existing demo base stays read-only until rebuilt), and platform
+  (platform.internal); a host's old =/bisos/var/cbm/.../rpyc/siteRegistrars/= records are orphaned.
+- bxObjects/aiTemplates-DE and aiTemplates-workFlow: skills and a command edited, none added or renamed:
+  no =assemblyUpdate=.
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # eval: (setq-local org-log-done 'time)
