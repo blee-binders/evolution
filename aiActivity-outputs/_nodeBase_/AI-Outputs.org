@@ -1489,14 +1489,11 @@ Skills: cbm-authorship, sbom-authoring.
   [[bashRun:cd /bisos/git/bxRepos && for d in bisos-pip/vagrantBaseBoxes bxObjects/bro_rawBisos bisos-pip/capability bisos-pip/cmdb bxGenesis/start blee-binders/bisos-core bisos-pip/kvm bisos/bsip4 bxObjects/aiTemplates-DE bisos-pip/av blee-binders/evolution; do git -C $d pull; done]]
 
 After the pull:
-- Not released yet (PyPI), the user releases them with =pypiProc.sh=:
-  - not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/capability/py3]] (0.34 on PyPI) --- the walk
-    order, 74fbb40. Until then a host on the PyPI copy ignores =cbmWalkOrder.spcs=.
-  - not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/cmdb/py3]] (0.14 on PyPI) --- =cmdb-cbs.pcs=,
-    =cmdb-assemble.cs=, 6e51f98. Until then the cmdb leaf logs =cbsSpec-unresolvable=; the walk carries on.
-  - not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/vagrantBaseBoxes/py3]] (0.23 on PyPI) ---
-    kvmImages and =vagrantBaseBoxes-sbom.pcs=, 4cb9e13. Until then the kvmImages leaf (gate available)
-    cannot resolve its CBS.
+- Released since (corrected 2026-12-31; each release's sdist carries the scripts named), for hosts on the
+  PyPI copy:
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.capability]] --- 0.35 (the walk order, 74fbb40)
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.cmdb]] --- 0.15 (=cmdb-cbs.pcs=, =cmdb-assemble.cs=, 6e51f98)
+  [[bashRun:/bisos/venv/py3/bisos3/bin/pip install --no-cache-dir --upgrade bisos.vagrantBaseBoxes]] --- 0.24 (kvmImages, 4cb9e13)
 - =py3/bin/= scripts added or removed, so reinstall: capability (=cbmWalkOrder-seed.cs=), cmdb
   (=cmdb-cbs.pcs=, =cmdb-assemble.cs=), vagrantBaseBoxes (=kvmImages-cbs.pcs=, =kvmImages-assemble.cs=,
   =vagrantBaseBoxes-sbom.pcs= added; =vagrantBaseBoxes-sbom.cs= removed):
@@ -1506,6 +1503,41 @@ After the pull:
 - bxObjects/bro_rawBisos: materialize the new leaf =site/induct/cmdb= (after the cmdb release) on a host
   with the site's NetBox; on a box, =platform/virt/induct/kvmImages= once enabled (after the vagrantBaseBoxes
   release). The walk order needs the capability release (or the reinstall above) first.
+- bxObjects/aiTemplates-DE: skills edited, none added or renamed: no =assemblyUpdate=.
+
+* Pull On Other Hosts <2026-12-31 Thu>
+
+** TODO Pull on other hosts --- 2026-12-31, session at /bisos/git/auth/bxRepos/bisos-pip/av
+:PROPERTIES:
+:REPO: other hosts
+:FOUND: 2026-12-31
+:END:
+
+After the previous entry:
+- kvmImages boots the box it builds as a VM: =fullUpdate= ends with =guestCreate= (create, reach, halt of a
+  new numbered instance; it stays defined, listed by virt-manager) and =fullVerify= adds =guestCheck=
+  (vagrantBaseBoxes 2.2).
+- =rawBuildGuest.cs -i procGuest= in bisos/raw (3.6): guest leaves, numbered instances (all kept), the steps
+  create, up, halt, destroy around the box ssh steps; new =rawBuildVag.py=.
+- The first guest leaf, =bxObjects/bro_rawBisos/bro_sysChar_guest_freshDebian13= (a fresh Debian 13).
+Skills: cbm-authorship, writing-cs-commands.
+
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/bro_rawBisos pull]] --- 9944b4e
+  [[bashRun:git -C /bisos/git/bxRepos/bisos/raw pull]] --- b7f473e
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/vagrantBaseBoxes pull]] --- af209cf
+  [[bashRun:git -C /bisos/git/bxRepos/bxGenesis/start pull]] --- 8ce1916
+  [[bashRun:git -C /bisos/git/bxRepos/bxObjects/aiTemplates-DE pull]] --- 9302488
+  [[bashRun:git -C /bisos/git/bxRepos/bisos-pip/av pull]] --- c028f0c
+  [[bashRun:git -C /bisos/git/bxRepos/blee-binders/evolution pull]] --- 306b042, then the commit of this entry
+  [[bashRun:cd /bisos/git/bxRepos && for d in bxObjects/bro_rawBisos bisos/raw bisos-pip/vagrantBaseBoxes bxGenesis/start bxObjects/aiTemplates-DE bisos-pip/av blee-binders/evolution; do git -C $d pull; done]]
+
+After the pull:
+- not released: [[bashRun:pushd /bisos/git/bxRepos/bisos-pip/vagrantBaseBoxes/py3]] (0.24 on PyPI) ---
+  =guestCreate=, =guestCheck=, af209cf. Until then a host on the PyPI copy (the leaf's bootstrap) builds the
+  box but does not boot it; the editable install takes it with the pull (module code only, no reinstall).
+- bisos/raw: nothing beyond the pull (=/bisos/core/raw/rebuild= is the clone).
+- bxObjects/bro_rawBisos: on a box, re-materialize =platform/virt/induct/kvmImages= (its capability changed),
+  or run its assemble's =guestCreate= alone; the box is already built.
 - bxObjects/aiTemplates-DE: skills edited, none added or renamed: no =assemblyUpdate=.
 
 # Local Variables:
